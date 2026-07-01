@@ -1,0 +1,253 @@
+/* --- AI Brand Assistant Styles (Home - Fixed Light Theme for Contrast) --- */
+
+.assistant-container {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 10rem);
+  width: 100%;
+  max-width: var(--max-width-content);
+  margin: 0 auto;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.assistant-header {
+  margin-bottom: 2rem;
+}
+
+.assistant-title {
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  margin-bottom: 1.5rem;
+  color: #111111; /* Sempre escuro */
+}
+
+.assistant-description {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #666666; /* Sempre cinza escuro */
+  max-width: 580px;
+}
+
+/* Chat e Área de Conversa */
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  margin-bottom: 2rem;
+}
+
+.chat-history {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  animation: messageFadeIn 0.4s ease forwards;
+}
+
+.chat-message.user {
+  align-items: flex-end;
+}
+
+.chat-message.assistant {
+  align-items: flex-start;
+}
+
+.message-sender {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888888;
+}
+
+.message-bubble {
+  max-width: 85%;
+  padding: 1.25rem 1.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.chat-message.user .message-bubble {
+  background-color: #111111; /* Balão de usuário sempre escuro */
+  color: #ffffff; /* Texto sempre branco */
+  border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
+}
+
+.chat-message.assistant .message-bubble {
+  background-color: #f0f0f3; /* Balão do assistente sempre cinza-claro */
+  color: #111111; /* Texto do assistente sempre escuro */
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
+}
+
+/* Prompt Area (Barra de Digitação - Fundo Branco e Contraste Alto) */
+.prompt-area-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #ffffff; /* Fundo sempre branco */
+  border: 1px solid #e2e2e5; /* Borda sempre cinza-clara */
+  padding: 1.25rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.prompt-area-container:focus-within {
+  border-color: #111111;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.prompt-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: #111111; /* Texto sempre preto */
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  line-height: 1.5;
+  padding-right: 3rem;
+}
+
+.prompt-input::placeholder {
+  color: #999999;
+}
+
+.prompt-submit-btn {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #111111; /* Botão de envio sempre escuro */
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.prompt-submit-btn:hover {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.prompt-submit-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  stroke-width: 2;
+}
+
+.prompt-note {
+  font-size: 0.7rem;
+  color: #888888;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.prompt-note-indicator {
+  width: 6px;
+  height: 6px;
+  background-color: #10b981; /* Verde esmeralda indicando "ativo" */
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Sugestões de Prompts (Cards inferiores) */
+.suggestions-wrapper {
+  margin-top: 1rem;
+}
+
+.suggestions-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #888888;
+  margin-bottom: 1.25rem;
+}
+
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.suggestion-card {
+  background: transparent;
+  border: 1px solid #eeeeee; /* Sempre cinza-claro */
+  padding: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+}
+
+.suggestion-card:hover {
+  border-color: #111111;
+  background-color: rgba(0, 0, 0, 0.01);
+  transform: translateY(-2px);
+}
+
+.suggestion-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888888;
+  margin-bottom: 1rem;
+}
+
+.suggestion-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #111111; /* Texto sempre preto */
+}
+
+@keyframes messageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .assistant-title {
+    font-size: 2.75rem;
+  }
+  
+  .suggestions-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .suggestion-card {
+    min-height: auto;
+    padding: 1.25rem;
+  }
+}
